@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire Tournament - Compete & Win</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark ff-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-fire"></i> FF Tournament
+            </a>
+            <div class="d-flex">
+                <a href="login.html" class="btn btn-outline-light me-2">Login</a>
+                <a href="login.html?register=true" class="btn btn-ff">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold">Win Big in <span class="text-ff">Free Fire</span> Tournaments</h1>
+                    <p class="lead mb-4">Join exciting custom room tournaments, showcase your skills, and win real cash prizes!</p>
+                    <div class="d-flex gap-3">
+                        <a href="login.html" class="btn btn-ff btn-lg">Join Now</a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3612/3612517.png" alt="Free Fire" class="img-fluid hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Our Platform?</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4>Cash Prizes</h4>
+                        <p>Win real money in every tournament. Instant withdrawal to your mobile banking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Secure Platform</h4>
+                        <p>Safe and secure transactions with 100% fair gameplay. Verified payments.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Kill Rewards</h4>
+                        <p>Get cashback for every kill. Even if you don't win, earn from your kills!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tournaments Preview -->
+    <section class="tournaments-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Live & Upcoming Tournaments</h2>
+            <div id="tournamentsPreview" class="row">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ff-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-fire"></i> FF Tournament</h5>
+                    <p>Premium Free Fire Tournament Platform</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope"></i> support@fftournament.com</p>
+                    <p><i class="fas fa-phone"></i> +880 1234 567890</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">&copy; 2023 FF Tournament. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/common.js"></script>
+    <script>
+        // Load featured tournaments
+        database.ref('tournaments').limitToLast(3).once('value')
+            .then(snapshot => {
+                const container = document.getElementById('tournamentsPreview');
+                if (snapshot.exists()) {
+                    let html = '';
+                    snapshot.forEach(child => {
+                        const tournament = child.val();
+                        html += `
+                            <div class="col-md-4 mb-4">
+                                <div class="tournament-card">
+                                    <span class="tournament-status ${tournament.status}">${tournament.status}</span>
+                                    <h5>${tournament.title}</h5>
+                                    <p><i class="fas fa-calendar"></i> ${new Date(tournament.schedule).toLocaleDateString()}</p>
+                                    <div class="tournament-info">
+                                        <span><i class="fas fa-trophy"></i> ৳${tournament.prize}</span>
+                                        <span><i class="fas fa-ticket-alt"></i> ৳${tournament.entryFee}</span>
+                                    </div>
+                                    <a href="login.html" class="btn btn-ff btn-sm w-100 mt-2">Join Now</a>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = html;
+                }
+            });
+    </script>
+</body>
+</html>
